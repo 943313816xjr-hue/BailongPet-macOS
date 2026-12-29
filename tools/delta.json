@@ -1,0 +1,412 @@
+{
+  "app/pet.py": {
+    "base": "43cc825c07b5d092b9a1daf158d4086b77aaf29f6851c7721faeb2fddf51205d",
+    "result": "e7536b648dc9548f2cf211b5dc8c1a9976f25cd4a2c5bc8d5db142b3edfdf781",
+    "changes": [
+      [
+        1672,
+        0,
+        "from glass_panel import GlassPanel\n"
+      ],
+      [
+        1685,
+        10,
+        "GlassPanel):\n"
+      ],
+      [
+        1788,
+        0,
+        "        if sys.platform=='darwin':self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow,True)\n"
+      ],
+      [
+        2253,
+        15,
+        "PingFang SC"
+      ],
+      [
+        2405,
+        7,
+        "qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #9972df,stop:1 #668dec)"
+      ],
+      [
+        2959,
+        0,
+        "        if getattr(self,'glass',None) is not None:\n            self.glass.setCornerRadius_(min(19*self.scale_percent/100,self.height()/2))\n"
+      ],
+      [
+        3499,
+        15,
+        "PingFang SC"
+      ],
+      [
+        3709,
+        7,
+        "qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #9972df,stop:1 #668dec)"
+      ],
+      [
+        4004,
+        15,
+        "PingFang SC"
+      ],
+      [
+        4466,
+        16,
+        "rgba(255,255,255,145);border:1px solid rgba(255,255,255,195)"
+      ],
+      [
+        4497,
+        1,
+        "11"
+      ],
+      [
+        4869,
+        260,
+        ""
+      ],
+      [
+        6428,
+        15,
+        "PingFang SC"
+      ],
+      [
+        6775,
+        16,
+        "rgba(255,255,255,145);border:1px solid rgba(255,255,255,195)"
+      ],
+      [
+        6806,
+        1,
+        "11"
+      ],
+      [
+        8237,
+        0,
+        "        if sys.platform=='darwin':self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow,True)\n"
+      ],
+      [
+        9626,
+        0,
+        "        self.motion=None\n        self.high_rate=(sys.platform=='darwin' and self.settings.value('motionMetal120',True,type=bool))\n"
+      ],
+      [
+        10202,
+        3,
+        "Fals"
+      ],
+      [
+        13860,
+        0,
+        "    def set_motion(self,on):\n        if sys.platform!='darwin' or QApplication.platformName()!='cocoa':return\n        if on and self.motion is None:\n            try:\n                from motion_player import MotionPlayer\n                self.motion=MotionPlayer(self)\n            except Exception:\n                import traceback\n                traceback.print_exc()\n                on=False\n        self.high_rate=bool(on)\n        self.settings.setValue('motionMetal120',self.high_rate)\n        if self.motion:self.motion.pause(not self.high_rate or self.desktop_hidden())\n        self.tick.setInterval(8 if self.high_rate else 16)\n        self.update()\n    def motion_failed(self):\n        self.set_motion(False)\n"
+      ],
+      [
+        21347,
+        0,
+        "            if self.motion:self.motion.pause(True)\n"
+      ],
+      [
+        21655,
+        0,
+        "            if self.motion and self.high_rate:self.motion.pause(False)\n"
+      ],
+      [
+        32054,
+        0,
+        " and not self.high_rate"
+      ],
+      [
+        33279,
+        0,
+        "\n            "
+      ],
+      [
+        33295,
+        1,
+        "\n            if not self.motion or self.motion.paused:"
+      ],
+      [
+        33348,
+        0,
+        "        if self.motion and not self.motion.paused:\n            # The native layer is the sole source of visible pet pixels.\n            painter=QPainter(self)\n            painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_Clear)\n            painter.fillRect(self.rect(),Qt.GlobalColor.transparent);painter.end()\n            return\n"
+      ],
+      [
+        33538,
+        22,
+        "ock_transform(self"
+      ],
+      [
+        33570,
+        23,
+        ""
+      ],
+      [
+        35311,
+        9,
+        "return rotation*QTransform.fromT"
+      ],
+      [
+        35339,
+        1,
+        "\n        return QTransform()\n    def draw_frame(self,painter,canvas):\n        painter.save()\n        if self.dock_edge:"
+      ],
+      [
+        35361,
+        15,
+        "self.dock_transform(canvas),True)\n"
+      ],
+      [
+        36653,
+        4,
+        "snapshot_frame"
+      ],
+      [
+        36718,
+        19,
+        "width()/self.width()\n"
+      ],
+      [
+        41236,
+        0,
+        "        if sys.platform=='darwin':\n            smooth=menu.addAction('120 帧光流补帧')\n            smooth.setCheckable(True);smooth.setChecked(self.high_rate)\n            smooth.toggled.connect(self.set_motion)\n"
+      ],
+      [
+        56720,
+        0,
+        "        if self.motion:self.motion.close()\n"
+      ],
+      [
+        58125,
+        0,
+        "        if pet.high_rate:\n            pet.set_motion(True)\n        def release_motion():\n            if pet.motion:pet.motion.close()\n        app.aboutToQuit.connect(release_motion)\n"
+      ],
+      [
+        60134,
+        0,
+        ",'metalPresentation':pet.motion.stats() if pet.motion else None,'chatVisible':bool(pet.chat and pet.chat.composer.isVisible()),'chatGlass':bool(pet.chat and getattr(pet.chat.composer,'glass',None) is not None),'glassReady':getattr(pet.bubble,'glass',None) is not None"
+      ]
+    ]
+  },
+  "app/platform_support.py": {
+    "base": "12cb9f6eb78574084c91787b2ade82453d23e46a2ae05e973b86d06e235df8da",
+    "result": "bd9609fb6f7bf58d507ad5aba08fb26082193240603e88d1827673c1b45f2e82",
+    "changes": [
+      [
+        941,
+        1,
+        ",NSWindowCollectionBehaviorMoveToActiveSpace\n"
+      ],
+      [
+        1031,
+        0,
+        "        window.setHidesOnDeactivate_(False)\n"
+      ],
+      [
+        1069,
+        0,
+        "("
+      ],
+      [
+        1095,
+        0,
+        ") & ~NSWindowCollectionBehaviorMoveToActiveSpace"
+      ]
+    ]
+  },
+  "app/chat_ui.py": {
+    "base": "4e6735a8cf5016e5724f6a7c6d88f4f7156153a7427e09347b7c5c259ad03176",
+    "result": "50f2d46b2c99c96e990c663a4a3cc1c2d65520cd54ad5d0d4f9353429e385ed9",
+    "changes": [
+      [
+        604,
+        0,
+        "from glass_panel import GlassPanel,HistoryGlass\n"
+      ],
+      [
+        615,
+        0,
+        "\n"
+      ],
+      [
+        637,
+        15,
+        "PingFang SC"
+      ],
+      [
+        688,
+        5,
+        "52b4c"
+      ],
+      [
+        705,
+        7,
+        "transparent"
+      ],
+      [
+        739,
+        7,
+        "rgba(255,255,255,143)"
+      ],
+      [
+        764,
+        7,
+        "rgba(255,255,255,210)"
+      ],
+      [
+        786,
+        1,
+        "10"
+      ],
+      [
+        839,
+        10,
+        "rgba(255,255,255,213);}\nQPushButton:pressed {background:rgba(190,170,238,160);}\nQPushButton#primary {color:white;font-weight:600;background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #9261cd,stop:1 #526ac6);}\nQPushButton#primary:hover {background:#7053bd;}\n"
+      ],
+      [
+        869,
+        0,
+        ",QPushButton#primary:disabled"
+      ],
+      [
+        878,
+        6,
+        "736b84;background:rgba(230,226,242,144)"
+      ],
+      [
+        939,
+        5,
+        "rgba(255,255,255,157)"
+      ],
+      [
+        962,
+        7,
+        "rgba(255,255,255,220)"
+      ],
+      [
+        984,
+        1,
+        "11"
+      ],
+      [
+        997,
+        0,
+        "px;selection-background-color:#d7c8fa;selection-color:#34264a;}\nQPlainTextEdit:focus {border:1px solid #a38bd6;background:rgba(255,255,255,186);}\nQListWidget::item {padding:6px;border-radius:7"
+      ],
+      [
+        1041,
+        7,
+        "rgba(190,170,245,133)"
+      ],
+      [
+        1064,
+        5,
+        "\nQSplitter::handle {background:transparent;width:6px;}\n'''"
+      ],
+      [
+        1085,
+        10,
+        "GlassPanel):\n"
+      ],
+      [
+        1595,
+        12,
+        "10, 7, 10, 8)\n"
+      ],
+      [
+        1870,
+        6,
+        "Size(22,"
+      ],
+      [
+        2063,
+        10,
+        "⌘+Return"
+      ],
+      [
+        2603,
+        0,
+        "');self.send_button.setObjectName('primary"
+      ],
+      [
+        3572,
+        0,
+        "HISTORY_STYLE=STYLE+'''\nQWidget {font-family:\"PingFang SC\";font-size:13px;color:#28213c;}\nQTextBrowser,QListWidget,QPlainTextEdit {\n    background:rgba(255,255,255,24);border:1px solid rgba(255,255,255,110);\n    border-radius:16px;padding:10px;selection-color:#24173d;selection-background-color:#d6c6fc;\n}\nQListWidget {background:rgba(222,215,255,26);padding:7px;}\nQTextBrowser {padding:14px;}\nQPlainTextEdit {background:rgba(255,255,255,42);}\nQPlainTextEdit:focus {background:rgba(255,255,255,55);border:1px solid rgba(119,88,181,160);}\nQListWidget::item {padding:9px 7px;border-radius:10px;}\nQListWidget::item:hover {background:rgba(255,255,255,95);}\nQListWidget::item:selected {background:rgba(200,184,250,180);color:#2e1951;}\nQSplitter::handle {width:10px;background:transparent;}\nQPushButton {padding:6px 13px;border-radius:13px;background:rgba(255,255,255,95);}\nQPushButton#primary {padding:7px 24px;}\nQLabel {color:#423455;}\n'''\n"
+      ],
+      [
+        3589,
+        10,
+        "HistoryGlass):\n"
+      ],
+      [
+        3937,
+        7,
+        "HISTORY_STYLE)\n"
+      ],
+      [
+        3979,
+        0,
+        "        layout.setContentsMargins(15,10,15,14);layout.setSpacing(11)\n"
+      ],
+      [
+        4394,
+        1,
+        ";split.setChildrenCollapsible(False);split.setHandleWidth(10)\n"
+      ],
+      [
+        4942,
+        16,
+        "⌘+Return 发送')\n"
+      ],
+      [
+        4996,
+        0,
+        "        for pane in (self.list,self.view,self.editor):\n            pane.viewport().setAutoFillBackground(False)\n        self.track_history_panes(self.list,self.view,self.editor)\n        self.editor.setFocus(Qt.FocusReason.OtherFocusReason)\n"
+      ],
+      [
+        5296,
+        0,
+        "setObjectName('primary');self.send_button."
+      ]
+    ]
+  },
+  "app/quota.py": {
+    "base": "30d550819587277e617d418660299a6d29f6f16c3d0c12ef40d1e60d070ebbf7",
+    "result": "a65bf0533582130bd05c41b60c6452da25c39dc2bd76e0546843a768e7758cb8",
+    "changes": [
+      [
+        3030,
+        0,
+        "Path('/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex'),"
+      ]
+    ]
+  },
+  "app/video_frames.py": {
+    "base": "a8926c64aa2588c95d9c5ee1bbc17ecc3bbde16fafab6d0000ee3e140cbae73f",
+    "result": "c05f45635065ecb013946d628434893b11d43b951e8eb864f093d1d44f7f46a6",
+    "changes": [
+      [
+        223,
+        0,
+        "    if sys.platform=='darwin' and (root/'tools/ffmpeg').is_file():return str(root/'tools/ffmpeg')\n"
+      ],
+      [
+        528,
+        15,
+        "def _decoded"
+      ],
+      [
+        556,
+        0,
+        "    clean=None\n    if sys.platform=='darwin':\n        import ctypes\n        lib=resource_root()/'motion/PetMotion.dylib'\n        if lib.is_file():\n            clean=ctypes.CDLL(str(lib)).cleanEdges\n            clean.argtypes=[ctypes.c_void_p,ctypes.c_int]\n            clean.restype=None\n"
+      ],
+      [
+        1166,
+        0,
+        "                if clean:\n                    raw=bytearray(raw)\n                    clean(ctypes.addressof(ctypes.c_char.from_buffer(raw)),size)\n"
+      ],
+      [
+        1414,
+        0,
+        "\ndef rgba_frames(path,size):\n    \"\"\"Repair the six known idle loops. Keep the timeline unchanged.\"\"\"\n    raw=_decoded(path,size)\n    stem=Path(path).stem\n    lib=resource_root()/'motion/PetMotion.dylib'\n    extra=stem in ('idle03','idle04','idle05','idle06')\n    if (not extra and stem not in ('idle','idle2')) or not lib.is_file():\n        yield from raw\n        return\n    import ctypes as c\n    dylib=c.CDLL(str(lib))\n    isolate=dylib.isolateIdle\n    isolate.argtypes=[c.c_void_p,c.c_int];isolate.restype=None\n    synth=dylib.bridgeIdle\n    synth.argtypes=[c.c_void_p]*4+[c.c_int,c.c_float];synth.restype=None\n    def address(data):return c.addressof(c.c_ubyte.from_buffer(data))\n    if extra:\n        clear=dylib.clearTransient\n        clear.argtypes=[c.c_void_p]*3+[c.c_int];clear.restype=None\n        prev=next(raw,None)\n        if prev is None:return\n        yield prev\n        current=next(raw,None)\n        for i,following in enumerate(raw,1):\n            if i%50==10:\n                clear(address(current),address(prev),address(following),size)\n            yield current\n            prev,current=current,following\n        if current is not None:yield current\n        return\n    spans={}\n    for f in (lib.parent/'flows').glob(stem+'-*-*.bridge'):\n        _,left,right=f.stem.split('-')\n        if f.stat().st_size==524288:spans[int(left)]=(int(right),f.read_bytes())\n    held=None\n    for i,frame in enumerate(raw):\n        if held is not None:\n            left,end,first,flow=held\n            if i<end:continue\n        isolate(address(frame),size)\n        if held is not None:\n            for j in range(left+1,end):\n                mid=bytearray(len(frame))\n                synth(address(mid),address(first),address(frame),flow,size,(j-left)/(end-left))\n                isolate(address(mid),size)\n                yield mid\n            held=None\n        if i in spans:\n            end,flow=spans[i]\n            held=(i,end,frame,flow)\n        yield frame\n"
+      ]
+    ]
+  }
+}
